@@ -78,7 +78,7 @@ Let’s use **Adamson K562** as an example. You can download and preprocess any 
 | `jurkat` | [Nadig Jurkat](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered/tree/d790193bb2c93726541a75ca3fa873a92ed44da5) | As in STATE, keep the filtered cells and 6,546-gene panel | 1,537 |
 | `hepg2` | [Nadig HepG2](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered/tree/d790193bb2c93726541a75ca3fa873a92ed44da5) | As in STATE, keep the filtered cells and 6,546-gene panel | 1,340 |
 
-Norman uses single-gene perturbations by default. The Replogle counts follow the [TxPert benchmark](https://zenodo.org/records/15420279). Jurkat and HepG2 use the filtered STATE release described in the paper's few-shot experiments.
+Norman uses single-gene perturbations by default. The Replogle counts follow the TxPert benchmark. Jurkat and HepG2 use the filtered STATE release described in the paper's few-shot experiments.
 
 ```bash
 # Download Adamson K562 only
@@ -99,9 +99,9 @@ Each dataset has its own `data/<dataset>/processed/` folder. Downloads go to `ra
 
 ### Step 2. Construct the evidence spaces
 
-We build the **node and edge evidence spaces** from the original biological priors stored in `biological priors/`. To get these priors, download the archive from `xxx` and extract it into `PertTRACE-main/biological priors/`. You should see two folders there, `node/` and `edge/`.
+We build the **node and edge evidence spaces** from the original biological priors stored in `biological priors/`. To get these priors, download the archive from [download_biological_priors](https://youtu.be/DaObVEI_z40) and extract it into `PertTRACE-main/biological priors/`. You should see two folders there, `node/` and `edge/`.
 
-If you’d like to use the **prebuilt evidence spaces**, download the archive from `xxx` and extract it into `PertTRACE-main/evidence space/`. You should see two folders there, `node evidence/` and `edge evidence/`.
+We suggest to use the **prebuilt evidence spaces**, download the archive from [download_evidence_spaces](https://youtu.be/DaObVEI_z40) and extract it into `PertTRACE-main/evidence space/`. You should see two folders there, `node evidence/` and `edge evidence/`.
 
 You can also extend the evidence spaces with your own biological priors. First, use `identities.py` to match gene and pathway identifiers across sources.
 
