@@ -1,19 +1,19 @@
 # PertTRACE: Code Repository
 
+**Introducation video of our work**: [Overview of PertTRACE](xxx)
+
 Welcome to the official code repository of **PertTRACE**.
 
 This repository provides complete, reproducible code for data preprocessing, evidence space construction, and model training.
 
-It might look like a lot at first, but don’t worry! We’ve put together detailed, step-by-step instructions to help you get started quickly.
+It might seem a little complicated, but don’t worry! We’ve put detailed, step-by-step instructions to help you get started quickly.
 
 ## Directory Structure
 
 Here’s what the repository will look like once you’ve downloaded the evidence spaces and prepared the datasets.
 
 ```text
-PertTRACE/
-├── README.md
-└── PertTRACE-main/
+PertTRACE-main/
     ├── data.py                        # Download, preprocess and split datasets
     ├── model.py                       # Context-specific calibration and Evidence-guided Graph Transformer
     ├── train.py                       # Train, evaluate and export selected mediators
@@ -74,12 +74,12 @@ Let’s use **Adamson K562** as an example. You can download and preprocess any 
 
 | CLI key | Source | Preprocessing | Non-control conditions |
 |---|---|---|---:|
-| `adamson` | [GEARS Adamson](https://dataverse.harvard.edu/api/access/datafile/6154417) | Keep the supplied log-normalized values for 5,060 features | 86 |
-| `norman` | [GEARS Norman](https://dataverse.harvard.edu/api/access/datafile/6154020) | Keep 5,045 features and treat A+B and B+A as one pair | 105 singles, 131 pairs |
+| `adamson` | [Adamson K562](https://dataverse.harvard.edu/api/access/datafile/6154417) | As in GRARS, keep the supplied log-normalized values for 5,060 features | 86 |
+| `norman` | [Norman K562](https://dataverse.harvard.edu/api/access/datafile/6154020) | As in GRARS, keep 5,045 features and treat A+B and B+A as one pair | 105 singles, 131 pairs |
 | `replogle_k562` | [Replogle K562](https://ndownloader.figshare.com/files/35773219) | Select TxPert cells, normalize counts and apply log1p | 1,087 |
 | `rpe1` | [Replogle RPE1](https://ndownloader.figshare.com/files/35775606) | Select TxPert cells, normalize counts and apply log1p | 1,534 |
-| `jurkat` | [STATE Jurkat](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered/tree/d790193bb2c93726541a75ca3fa873a92ed44da5) | Keep the filtered cells and 6,546-gene panel | 1,537 |
-| `hepg2` | [STATE HepG2](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered/tree/d790193bb2c93726541a75ca3fa873a92ed44da5) | Keep the filtered cells and 6,546-gene panel | 1,340 |
+| `jurkat` | [Nadig Jurkat](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered/tree/d790193bb2c93726541a75ca3fa873a92ed44da5) | As in STATE, keep the filtered cells and 6,546-gene panel | 1,537 |
+| `hepg2` | [Nadig HepG2](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered/tree/d790193bb2c93726541a75ca3fa873a92ed44da5) | As in STATE, keep the filtered cells and 6,546-gene panel | 1,340 |
 
 Norman uses single-gene perturbations by default. The Replogle counts follow the [TxPert benchmark](https://zenodo.org/records/15420279). Jurkat and HepG2 use the filtered STATE release described in the paper's few-shot experiments.
 
@@ -88,7 +88,7 @@ Norman uses single-gene perturbations by default. The Replogle counts follow the
 python data.py download --dataset adamson
 ```
 
-Before running `prepare` for the first time, download and extract the evidence spaces as described in [Step 2](#step-2-construct-the-evidence-spaces).
+Before running `prepare` for the first time, download and extract the evidence spaces as described in Step 2.
 
 ```bash
 # Download Adamson K562 if needed and preprocess it
@@ -133,4 +133,5 @@ Open `runs/adamson/` for the default run or `runs/smoke/` for the quick check.
 - **Evaluation** — `logs/test_metrics.json` reports RMSE, DAC, PCC, DES and PDS by condition and their averages. `test_predicted_y.npy` and `test_indices.npy` store predictions and the corresponding cell indices.
 - **Explanations** — `explanations/` stores selected TF and pathway coefficients, cell-level and condition-level summaries, and evidence references. Use the prediction outputs and relevant Node and Edge Cards to formulate a testable mechanistic hypothesis.
 
-**PertTRACE Atlas** covers K562, RPE1, Jurkat and HepG2. The public link is pending.
+**PertTRACE Atlas** covers K562, RPE1, Jurkat and HepG2. The public link is [Human-readable evidence-traceable atlas of perturbation mecha-
+nism explanations](xxx).
