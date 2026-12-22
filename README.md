@@ -19,7 +19,6 @@ PertTRACE-main/
     ├── train.py                       # Train, evaluate and export selected mediators
     ├── config.yaml                    # Data paths and training hyperparameters
     ├── environment.yml                # Conda environment
-    ├── requirements.txt               # Core Python dependencies
     ├── biological priors/             # Source data for building evidence spaces
     │   ├── node/                      # Gene and pathway annotations
     │   └── edge/                      # Biological relationships and supporting literature
