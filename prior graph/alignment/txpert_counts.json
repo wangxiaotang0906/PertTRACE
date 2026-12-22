@@ -1,0 +1,105 @@
+{
+  "source": "https://zenodo.org/records/15420279/files/K562_cross_cell_lines.zip?download=1",
+  "scope": "Public cross-cell-line cache with K562 as the held-out context. Counts describe this cache only.",
+  "method": "HDF5 annotation ranges, cross-checked K562 target identities against the single-cell-line split.",
+  "shape": [
+    632488,
+    3352
+  ],
+  "contexts": {
+    "K562": {
+      "cells": 161662,
+      "control_cells": 10691,
+      "perturbed_cells": 150971,
+      "noncontrol_conditions": 1092,
+      "eligible_conditions": 1087,
+      "eligible_perturbed_cells": 150472,
+      "eligible_cells_with_controls": 161163,
+      "excluded_labels": [
+        "C14orf178+ctrl",
+        "C7orf26+ctrl",
+        "FAU+ctrl",
+        "RPS10-NUDT3+ctrl",
+        "SEM1+ctrl"
+      ],
+      "covered_by_relevant_split": 1087
+    },
+    "K562_adamson": {
+      "cells": 51316,
+      "control_cells": 8754,
+      "perturbed_cells": 42562,
+      "noncontrol_conditions": 86,
+      "eligible_conditions": 81,
+      "eligible_perturbed_cells": 39858,
+      "eligible_cells_with_controls": 48612,
+      "excluded_labels": [
+        "AMIGO3+ctrl",
+        "KCTD16+ctrl",
+        "SLMO2+ctrl",
+        "SRPR+ctrl",
+        "TIMM23+ctrl"
+      ],
+      "covered_by_relevant_split": 43
+    },
+    "RPE1": {
+      "cells": 162625,
+      "control_cells": 11485,
+      "perturbed_cells": 151140,
+      "noncontrol_conditions": 1543,
+      "eligible_conditions": 1534,
+      "eligible_perturbed_cells": 149828,
+      "eligible_cells_with_controls": 161313,
+      "excluded_labels": [
+        "AC118549.1+ctrl",
+        "ALG1L+ctrl",
+        "C14orf178+ctrl",
+        "C7orf26+ctrl",
+        "FAM102B+ctrl",
+        "FAU+ctrl",
+        "GNB1L+ctrl",
+        "RPS10-NUDT3+ctrl",
+        "SEM1+ctrl"
+      ],
+      "covered_by_relevant_split": 1326
+    },
+    "hepg2": {
+      "cells": 100004,
+      "control_cells": 4976,
+      "perturbed_cells": 95028,
+      "noncontrol_conditions": 1653,
+      "eligible_conditions": 1647,
+      "eligible_perturbed_cells": 94560,
+      "eligible_cells_with_controls": 99536,
+      "excluded_labels": [
+        "AC118549.1+ctrl",
+        "C18orf21+ctrl",
+        "C19orf53+ctrl",
+        "C7orf26+ctrl",
+        "FAU+ctrl",
+        "SEM1+ctrl"
+      ],
+      "covered_by_relevant_split": 1424
+    },
+    "jurkat": {
+      "cells": 156881,
+      "control_cells": 12013,
+      "perturbed_cells": 144868,
+      "noncontrol_conditions": 1491,
+      "eligible_conditions": 1485,
+      "eligible_perturbed_cells": 143916,
+      "eligible_cells_with_controls": 155929,
+      "excluded_labels": [
+        "AC118549.1+ctrl",
+        "C18orf21+ctrl",
+        "C7orf26+ctrl",
+        "FAM102B+ctrl",
+        "FAU+ctrl",
+        "SEM1+ctrl"
+      ],
+      "covered_by_relevant_split": 1269
+    }
+  },
+  "eligible_definition": "All condition tokens in the TxPert gears_gene_set.csv vocabulary plus ctrl, before selecting task-specific train, validation and test subsets.",
+  "vocabulary_sha256": "7e2be69a204b72349b793cc6723a5f88419f1ca6472ea5e28c5f7d623ee8e23d",
+  "annotation_region_sha256": "f6f80355a7a993fde897c5cc36f23842305710740f14a343b9c7728f74dc0dd0"
+}

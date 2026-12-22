@@ -1,0 +1,10 @@
+name: perttrace
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.15
+  - pip
+  - pip:
+      - -r requirements.txt
+      # Included for compatibility with the manuscript environment.
+      - torch-geometric==2.6.1

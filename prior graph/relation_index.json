@@ -1,0 +1,14 @@
+[
+  "association_unspecified",
+  "binds_gene_product",
+  "candidate_regulates_expression_of",
+  "causally_regulates",
+  "forms_complex_with",
+  "functional_association",
+  "member_of_pathway",
+  "modifies_gene_product",
+  "regulates_abundance_of",
+  "regulates_activity_of",
+  "regulates_expression_of",
+  "subpathway_of"
+]
