@@ -1,6 +1,6 @@
 # PertTRACE: Code Repository
 
-**Introducation video of our work**: [Overview of PertTRACE](xxx)
+**Introducation video of our work**: [Overview of PertTRACE](https://youtu.be/DaObVEI_z40)
 
 Welcome to the official code repository of **PertTRACE**.
 
