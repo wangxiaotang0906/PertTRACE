@@ -130,5 +130,4 @@ Open `runs/adamson/` for the default run or `runs/smoke/` for the quick check.
 - **Evaluation** — `logs/test_metrics.json` reports RMSE, DAC, PCC, DES and PDS by condition and their averages. `test_predicted_y.npy` and `test_indices.npy` store predictions and the corresponding cell indices.
 - **Explanations** — `explanations/` stores selected TF and pathway coefficients, cell-level and condition-level summaries, and evidence references. Use the prediction outputs and relevant Node and Edge Cards to formulate a testable mechanistic hypothesis.
 
-**PertTRACE Atlas** covers K562, RPE1, Jurkat and HepG2. The public link is [Human-readable evidence-traceable atlas of perturbation mecha-
-nism explanations](xxx).
+**PertTRACE Atlas** covers K562, RPE1, Jurkat and HepG2. The public link is [Human-readable evidence-traceable atlas of perturbation mechanism explanations](xxx).
