@@ -64,8 +64,6 @@ conda env create -f environment.yml
 conda activate perttrace
 ```
 
-The current implementation uses PyTorch's native sparse operations. If you already have a Python environment, `python -m pip install -r requirements.txt` installs the core dependencies without PyG.
-
 ## Pipeline Overview
 
 ### Step 1. Download and preprocess the datasets
