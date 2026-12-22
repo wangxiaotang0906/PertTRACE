@@ -11,53 +11,55 @@ It might look like a lot at first, but don’t worry! We’ve put together detai
 Here’s what the repository will look like once you’ve downloaded the evidence spaces and prepared the datasets.
 
 ```text
-PertTRACE-main/
-├── data.py                        # Download, preprocess and split datasets
-├── model.py                       # Context-specific calibration and Evidence-guided Graph Transformer
-├── train.py                       # Train, evaluate and export selected mediators
-├── config.yaml                    # Data paths and training hyperparameters
-├── environment.yml                # Conda environment
-├── requirements.txt               # Core Python dependencies
-├── biological priors/             # Source data for building evidence spaces
-│   ├── node/                      # Gene and pathway annotations
-│   └── edge/                      # Biological relationships and supporting literature
-├── data/                          # Raw and processed perturbation datasets
-│   ├── Adamson K562/
-│   │   ├── raw/                   # Original GEARS release
-│   │   └── processed/             # Expression matrices, controls and condition splits
-│   ├── Norman K562/
-│   ├── Replogle K562/
-│   ├── Replogle RPE1/
-│   ├── Nadig Jurkat/
-│   └── Nadig HepG2/
-├── evidence space/                # Evidence construction scripts and results
-│   ├── build_claims.py            # Extract individual claims from source records
-│   ├── build_graph.py             # Build the prior graph
-│   ├── identities.py              # Match identifiers across biological resources
-│   ├── build_evidence.py          # Compile node features and score edges by cell context
-│   ├── prompt.py                  # Prepare prompts for evidence retrieval and review
-│   ├── node evidence/
-│   │   ├── claims/                # Atomic Claim Ledger
-│   │   ├── node cards/            # Gene and pathway summaries in Markdown
-│   │   └── Compiled Tensor/       # Sparse node features and links to supporting claims
-│   └── edge evidence/
-│       ├── studies/               # Source assertions, reviewed findings and publications
-│       ├── edge cards/            # Full card archive and selected Markdown summaries
-│       └── edge evidence score/   # Edge scores and supporting study counts by dataset
-├── prior graph/                   # Prebuilt graph of genes, TFs and pathways
-│   ├── alignment/                 # Map dataset genes to graph nodes
-│   ├── nodes.tsv                  # Node identifiers and names
-│   ├── edges.tsv.gz               # Relationships between nodes
-│   ├── edge_index.npz             # Graph connections used by the model
-│   └── relation_index.json        # Names of relationship types
-└── hypothesis explanation/        # Agent prompts for interpreting predictions
+PertTRACE/
+├── README.md
+└── PertTRACE-main/
+    ├── data.py                        # Download, preprocess and split datasets
+    ├── model.py                       # Context-specific calibration and Evidence-guided Graph Transformer
+    ├── train.py                       # Train, evaluate and export selected mediators
+    ├── config.yaml                    # Data paths and training hyperparameters
+    ├── environment.yml                # Conda environment
+    ├── requirements.txt               # Core Python dependencies
+    ├── biological priors/             # Source data for building evidence spaces
+    │   ├── node/                      # Gene and pathway annotations
+    │   └── edge/                      # Biological relationships and supporting literature
+    ├── data/                          # Raw and processed perturbation datasets
+    │   ├── Adamson K562/
+    │   │   ├── raw/                   # Original GEARS release
+    │   │   └── processed/             # Expression matrices, controls and condition splits
+    │   ├── Norman K562/
+    │   ├── Replogle K562/
+    │   ├── Replogle RPE1/
+    │   ├── Nadig Jurkat/
+    │   └── Nadig HepG2/
+    ├── evidence space/                # Evidence construction scripts and results
+    │   ├── build_claims.py            # Extract individual claims from source records
+    │   ├── build_graph.py             # Build the prior graph
+    │   ├── identities.py              # Match identifiers across biological resources
+    │   ├── build_evidence.py          # Compile node features and score edges by cell context
+    │   ├── prompt.py                  # Prepare prompts for evidence retrieval and review
+    │   ├── node evidence/
+    │   │   ├── claims/                # Atomic Claim Ledger
+    │   │   ├── node cards/            # Gene and pathway summaries in Markdown
+    │   │   └── Compiled Tensor/       # Sparse node features and links to supporting claims
+    │   └── edge evidence/
+    │       ├── studies/               # Source assertions, reviewed findings and publications
+    │       ├── edge cards/            # Full card archive and selected Markdown summaries
+    │       └── edge evidence score/   # Edge scores and supporting study counts by dataset
+    └── prior graph/                   # Prebuilt graph of genes, TFs and pathways
+        ├── alignment/                 # Map dataset genes to graph nodes
+        ├── nodes.tsv                  # Node identifiers and names
+        ├── edges.tsv.gz               # Relationships between nodes
+        ├── edge_index.npz             # Graph connections used by the model
+        └── relation_index.json        # Names of relationship types
 ```
 
 ## Requirements
 
-The manuscript environment uses **Python 3.10.15**, **PyTorch 2.5.1** and **PyTorch Geometric 2.6.1**. Run these commands from `PertTRACE-main/` to set up the [Conda environment](environment.yml).
+The manuscript environment uses **Python 3.10.15**, **PyTorch 2.5.1** and **PyTorch Geometric 2.6.1**. From the repository root, enter `PertTRACE-main/` and set up the [Conda environment](PertTRACE-main/environment.yml). Run all subsequent commands from this folder.
 
 ```bash
+cd PertTRACE-main
 conda env create -f environment.yml
 conda activate perttrace
 ```
@@ -113,7 +115,7 @@ Run `python "evidence space/build_evidence.py" --help` for the compilation comma
 
 ### Step 3. Train PertTRACE
 
-The default [config.yaml](config.yaml) is ready for Adamson K562. Choose one command below.
+The default [config.yaml](PertTRACE-main/config.yaml) is ready for Adamson K562. Choose one command below.
 
 ```bash
 python train.py --smoke-test     # Quick check on a small Adamson subset
@@ -129,6 +131,6 @@ Open `runs/adamson/` for the default run or `runs/smoke/` for the quick check.
 
 - **Checkpoints** — `checkpoints/` stores the calibrated graph, best predictor and training state.
 - **Evaluation** — `logs/test_metrics.json` reports RMSE, DAC, PCC, DES and PDS by condition and their averages. `test_predicted_y.npy` and `test_indices.npy` store predictions and the corresponding cell indices.
-- **Explanations** — `explanations/` stores selected TF and pathway coefficients, cell-level and condition-level summaries, and evidence references. Give an agent the [hypothesis prompt](hypothesis%20explanation/prompt.md), prediction outputs and relevant Node and Edge Cards to generate a testable mechanistic hypothesis.
+- **Explanations** — `explanations/` stores selected TF and pathway coefficients, cell-level and condition-level summaries, and evidence references. Use the prediction outputs and relevant Node and Edge Cards to formulate a testable mechanistic hypothesis.
 
 **PertTRACE Atlas** covers K562, RPE1, Jurkat and HepG2. The public link is pending.
