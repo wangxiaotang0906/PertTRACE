@@ -99,7 +99,7 @@ Each dataset has its own `data/<dataset>/processed/` folder. Downloads go to `ra
 
 ### Step 2. Construct the evidence spaces
 
-We build the **node and edge evidence spaces** from the original biological priors stored in `biological priors/`. To get these priors, download the archive from [download_biological_priors](https://youtu.be/DaObVEI_z40) and extract it into `PertTRACE-main/biological priors/`. You should see two folders there, `node/` and `edge/`.
+We build the **node and edge evidence spaces** from the original biological priors stored in `biological priors/`. To get these priors, download the archive from [download_biological_priors](https://drive.google.com/file/d/1NYUmpbN2xqCwmOSr-1khvf1UNdegetj6/view?usp=drive_link) and extract it into `PertTRACE-main/biological priors/`. You should see two folders there, `node/` and `edge/`.
 
 We suggest to use the **prebuilt evidence spaces**, download the archive from [download_evidence_spaces](https://youtu.be/DaObVEI_z40) and extract it into `PertTRACE-main/evidence space/`. You should see two folders there, `node evidence/` and `edge evidence/`.
 
