@@ -71,8 +71,8 @@ Let’s use **Adamson K562** as an example. You can download and preprocess any 
 
 | CLI key | Source | Preprocessing | Non-control conditions |
 |---|---|---|---:|
-| `adamson` | [Adamson K562](https://dataverse.harvard.edu/api/access/datafile/6154417) | As in GRARS, keep the supplied log-normalized values for 5,060 features | 86 |
-| `norman` | [Norman K562](https://dataverse.harvard.edu/api/access/datafile/6154020) | As in GRARS, keep 5,045 features and treat A+B and B+A as one pair | 105 singles, 131 pairs |
+| `adamson` | [Adamson K562](https://dataverse.harvard.edu/api/access/datafile/6154417) | As in GEARS, keep the supplied log-normalized values for 5,060 features | 86 |
+| `norman` | [Norman K562](https://dataverse.harvard.edu/api/access/datafile/6154020) | As in GEARS, keep 5,045 features and treat A+B and B+A as one pair | 105 singles, 131 pairs |
 | `replogle_k562` | [Replogle K562](https://ndownloader.figshare.com/files/35773219) | Select TxPert cells, normalize counts and apply log1p | 1,087 |
 | `rpe1` | [Replogle RPE1](https://ndownloader.figshare.com/files/35775606) | Select TxPert cells, normalize counts and apply log1p | 1,534 |
 | `jurkat` | [Nadig Jurkat](https://huggingface.co/datasets/arcinstitute/State-Replogle-Filtered/tree/d790193bb2c93726541a75ca3fa873a92ed44da5) | As in STATE, keep the filtered cells and 6,546-gene panel | 1,537 |
